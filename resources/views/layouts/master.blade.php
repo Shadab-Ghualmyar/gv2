@@ -95,17 +95,40 @@
             background: #f6f8fc;
             border-radius: 1rem 1rem 0 0
         }
-        body.modal-iframe { background: #fff !important; }
-        body.modal-iframe > nav, body.modal-iframe .sidebar,
-        body.modal-iframe main > .d-flex:first-child { display: none !important; }
-        body.modal-iframe .container-fluid { padding: 0 !important; }
-        body.modal-iframe .container-fluid > .row { margin: 0 !important; }
-        body.modal-iframe .container-fluid > .row > main {
-            width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important;
+
+        body.modal-iframe {
+            background: #fff !important;
+        }
+
+        body.modal-iframe>nav,
+        body.modal-iframe .sidebar,
+        body.modal-iframe main>.d-flex:first-child {
+            display: none !important;
+        }
+
+        body.modal-iframe .container-fluid {
+            padding: 0 !important;
+        }
+
+        body.modal-iframe .container-fluid>.row {
+            margin: 0 !important;
+        }
+
+        body.modal-iframe .container-fluid>.row>main {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
             padding: 1rem !important;
         }
-        body.modal-iframe .card { box-shadow: none; border: 1px solid #edf0f4; }
-        body.modal-iframe .modal { display: none !important; }
+
+        body.modal-iframe .card {
+            box-shadow: none;
+            border: 1px solid #edf0f4;
+        }
+
+        body.modal-iframe .modal {
+            display: none !important;
+        }
     </style>
 </head>
 
@@ -122,9 +145,9 @@
                             <option value="dr" @selected(app()->getLocale() === 'dr')>دری</option>
                             <option value="ps" @selected(app()->getLocale() === 'ps')>پښتو</option>
                         </select></form>
-                        {{-- <a class="btn btn-sm btn-outline-light"
+                    {{-- <a class="btn btn-sm btn-outline-light"
                         href="{{ route('database-backup') }}">{{ __('Download database backup') }}</a> --}}
-                        <span
+                    <span
                         class="text-white">{{ auth()->user()->name ?? '' }}</span>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button
                             class="btn btn-sm btn-outline-light">{{ __('Logout') }}</button></form>
@@ -137,13 +160,13 @@
             <aside class="col-lg-2 col-md-3 sidebar py-3">
                 <div class="nav flex-column nav-pills gap-1">
                     @foreach ([['dashboard', 'Dashboard', '/'], ['products.index', 'Products', '/products'], ['purchases.index', 'Purchases', '/purchases'], ['sales.index', 'Sales', '/sales'], ['customers.index', 'Customers', '/customers'], ['suppliers.index', 'Suppliers', '/suppliers'], ['borrows.index', 'Borrowed products', '/borrows'], ['expenses.index', 'Expenses', '/expenses'], ['payments.index', 'Payments', '/payments'], ['capital.index', 'Capital', '/capital'], ['reports.index', 'Reports', '/reports']] as [$route, $label, $url])
-                        <a class="nav-link {{ request()->is(trim($url, '/')) || ($url === '/' && request()->is('/')) ? 'active' : '' }}"
-                            href="{{ url($url) }}">{{ __($label) }}</a>
+                    <a class="nav-link {{ request()->is(trim($url, '/')) || ($url === '/' && request()->is('/')) ? 'active' : '' }}"
+                        href="{{ url($url) }}">{{ __($label) }}</a>
                     @endforeach
                     <a class="nav-link" data-ajax-modal="1"
                         href="{{ route('stock-adjustments.create') }}">{{ __('Stock adjustments') }}</a>
                     @if (auth()->user()->role === 'admin')
-                        <a class="nav-link" href="{{ route('users.index') }}">{{ __('Users') }}</a>
+                    <a class="nav-link" href="{{ route('users.index') }}">{{ __('Users') }}</a>
                     @endif
                 </div>
             </aside>
@@ -152,13 +175,13 @@
                     <h3 class="mb-0">@yield('heading')</h3>@yield('page-actions')
                 </div>
                 @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
                 @endif @yield('content')
             </main>
         </div>
@@ -173,7 +196,9 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body p-0">
-                    <div id="globalAjaxModalLoading" class="text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>
+                    <div id="globalAjaxModalLoading" class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status"></div>
+                    </div>
                     <iframe id="globalAjaxModalFrame" title="{{ __('Record form') }}" style="display:none;width:100%;height:76vh;border:0"></iframe>
                 </div>
             </div>
@@ -185,31 +210,31 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="{{ asset('sweetalert2/sweetalert2.all.min.js') }}"></script>
     @if ($errors->any())
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: @json(__('Please correct the errors below.')),
-                html: @json(implode('<br>', $errors->all()))
-            });
-        </script>
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: @json(__('Please correct the errors below.')),
+            html: @json(implode('<br>', $errors -> all()))
+        });
+    </script>
     @endif
     @if (session('success'))
-        <script>
-            Swal.fire({
-                icon: 'success',
-                title: @json(__(session('success'))),
-                timer: 1800,
-                showConfirmButton: false
-            });
-        </script>
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: @json(__(session('success'))),
+            timer: 1800,
+            showConfirmButton: false
+        });
+    </script>
     @endif
     @if (session('error'))
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: @json(__(session('error')))
-            });
-        </script>
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: @json(__(session('error')))
+        });
+    </script>
     @endif
     <script>
         function formatMoney(value) {
@@ -243,7 +268,7 @@
             $('form').each(function() {
                 $(this).addClass('needs-validation').attr('novalidate', 'novalidate');
             });
-            $('input[type=date]:not([data-allow-future])').attr('max', @json(today()->toDateString()));
+            $('input[type=date]:not([data-allow-future])').attr('max', @json(today() -> toDateString()));
         });
         $(document).on('submit', 'form.needs-validation', function(e) {
             let form = this,
@@ -288,26 +313,47 @@
             e.preventDefault();
             const button = $(form).find('button[type="submit"],button:not([type])').first();
             Swal.fire({
-                title: uiText.confirm, text: uiText.deleteText, icon: 'warning',
-                showCancelButton: true, confirmButtonText: uiText.yesDelete,
+                title: uiText.confirm,
+                text: uiText.deleteText,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: uiText.yesDelete,
                 cancelButtonText: uiText.cancel
             }).then(result => {
                 if (!result.isConfirmed) return;
                 button.prop('disabled', true);
                 $.ajax({
-                    url: form.action, type: 'POST', data: $(form).serialize(), dataType: 'json',
-                    headers: { Accept: 'application/json' }
+                    url: form.action,
+                    type: 'POST',
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    headers: {
+                        Accept: 'application/json'
+                    }
                 }).done(response => {
                     if (response.success) {
-                        $(form).closest('tr').fadeOut(180, function(){ $(this).remove(); });
-                        Swal.fire({icon:'success', title:response.message || 'Deleted', timer:1400, showConfirmButton:false});
+                        $(form).closest('tr').fadeOut(180, function() {
+                            $(this).remove();
+                        });
+                        Swal.fire({
+                            icon: 'success',
+                            title: response.message || 'Deleted',
+                            timer: 1400,
+                            showConfirmButton: false
+                        });
                     } else {
-                        Swal.fire({icon:'error', title:response.message || 'Delete failed'});
+                        Swal.fire({
+                            icon: 'error',
+                            title: response.message || 'Delete failed'
+                        });
                         button.prop('disabled', false);
                     }
                 }).fail(xhr => {
                     const message = xhr.responseJSON?.message || Object.values(xhr.responseJSON?.errors || {}).flat().join('\n') || 'Unable to delete this record.';
-                    Swal.fire({icon:'error', title:message});
+                    Swal.fire({
+                        icon: 'error',
+                        title: message
+                    });
                     button.prop('disabled', false);
                 });
             });
@@ -320,15 +366,31 @@
             const form = this;
             const button = $(form).find('button[type=submit]').last();
             button.prop('disabled', true);
-            $.ajax({url:form.action, type:'POST', data:$(form).serialize(), dataType:'json', headers:{Accept:'application/json'}})
+            $.ajax({
+                    url: form.action,
+                    type: 'POST',
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    headers: {
+                        Accept: 'application/json'
+                    }
+                })
                 .done(response => {
                     const modalEl = form.closest('.modal');
                     if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).hide();
-                    Swal.fire({icon:'success', title:response.message || 'Saved successfully', timer:1400, showConfirmButton:false})
+                    Swal.fire({
+                            icon: 'success',
+                            title: response.message || 'Saved successfully',
+                            timer: 1400,
+                            showConfirmButton: false
+                        })
                         .then(() => window.location.reload());
                 }).fail(xhr => {
                     const message = Object.values(xhr.responseJSON?.errors || {}).flat().join('\n') || xhr.responseJSON?.message || 'Unable to save this record.';
-                    Swal.fire({icon:'error', title:message});
+                    Swal.fire({
+                        icon: 'error',
+                        title: message
+                    });
                     button.prop('disabled', false);
                 });
         });
@@ -348,16 +410,28 @@
             globalModal.show();
         });
         if (globalModalElement) {
-            modalFrame.addEventListener('load', function(){
-                if (modalFrame.src && modalFrame.src !== 'about:blank') { $('#globalAjaxModalLoading').hide(); $(modalFrame).show(); }
+            modalFrame.addEventListener('load', function() {
+                if (modalFrame.src && modalFrame.src !== 'about:blank') {
+                    $('#globalAjaxModalLoading').hide();
+                    $(modalFrame).show();
+                }
             });
-            globalModalElement.addEventListener('hidden.bs.modal', function() { modalFrame.src = 'about:blank'; });
+            globalModalElement.addEventListener('hidden.bs.modal', function() {
+                modalFrame.src = 'about:blank';
+            });
         }
         // Called by a successful AJAX form inside the modal iframe.
-        window.groceryModalCancel = function() { if (globalModal) globalModal.hide(); };
+        window.groceryModalCancel = function() {
+            if (globalModal) globalModal.hide();
+        };
         window.groceryModalSaved = function(message, redirectUrl) {
             if (globalModal) globalModal.hide();
-            Swal.fire({icon:'success', title:message || 'Saved successfully', timer:1500, showConfirmButton:false})
+            Swal.fire({
+                    icon: 'success',
+                    title: message || 'Saved successfully',
+                    timer: 1500,
+                    showConfirmButton: false
+                })
                 .then(() => redirectUrl ? window.location.assign(redirectUrl) : window.location.reload());
         };
         window.addEventListener('message', function(event) {
@@ -368,8 +442,12 @@
         // In the shared modal iframe, submit all normal Laravel forms through AJAX.
         if (window.self !== window.top) {
             document.body.classList.add('modal-iframe');
-            window.addEventListener('load', function(){
-                try { window.parent.postMessage({type:'grocery-modal-ready'}, window.location.origin); } catch(e) {}
+            window.addEventListener('load', function() {
+                try {
+                    window.parent.postMessage({
+                        type: 'grocery-modal-ready'
+                    }, window.location.origin);
+                } catch (e) {}
             });
             $(document).on('click', 'a[data-modal-cancel="1"]', function(e) {
                 e.preventDefault();
@@ -386,18 +464,25 @@
                 $.ajax({
                     url: form.action || window.location.href,
                     type: (form.getAttribute('method') || 'POST').toUpperCase(),
-                    data: $(form).serialize(), dataType:'json',
-                    headers: {Accept:'application/json'}
-                }).done(function(response){
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    headers: {
+                        Accept: 'application/json'
+                    }
+                }).done(function(response) {
                     if (response && response.success && window.parent && typeof window.parent.groceryModalSaved === 'function') {
                         window.parent.groceryModalSaved(response.message, response.redirect || null);
                     } else {
                         submit.prop('disabled', false);
                     }
-                }).fail(function(xhr){
+                }).fail(function(xhr) {
                     const errors = xhr.responseJSON?.errors || {};
                     const message = Object.values(errors).flat().join('\n') || xhr.responseJSON?.message || 'Unable to save this record.';
-                    if (typeof Swal !== 'undefined') Swal.fire({icon:'error', title:message}); else alert(message);
+                    if (typeof Swal !== 'undefined') Swal.fire({
+                        icon: 'error',
+                        title: message
+                    });
+                    else alert(message);
                     submit.prop('disabled', false);
                 });
             });

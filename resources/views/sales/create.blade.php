@@ -63,6 +63,7 @@
     <script>
         const products =
             {{ Illuminate\Support\Js::from($products->map(fn($p) => ['id' => $p->id, 'name' => $p->name, 'sku' => $p->sku, 'unit' => $p->selling_unit, 'stock' => $p->stock, 'factor' => $p->selling_unit_factor, 'price' => $p->selling_price, 'purchaseUnit' => $p->purchase_unit, 'purchaseFactor' => $p->purchase_unit_factor, 'purchasePrice' => $p->purchase_unit_selling_price])) }};
+            console.log(products)
         let saleRow = 0;
         function addSaleRow() {
             let filtered = products.filter(p => (p.name + ' ' + (p.sku || '')).toLowerCase().includes(($(
