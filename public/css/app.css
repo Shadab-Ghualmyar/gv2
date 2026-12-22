@@ -1,0 +1,247 @@
+body {
+    font-size: 0.94rem;
+}
+.sidebar {
+    min-height: calc(100vh - 56px);
+    background: #fff;
+    border-right: 1px solid #e8edf3;
+}
+.sidebar .nav-link {
+    color: #435064;
+    border-radius: 0.5rem;
+    padding: 0.7rem 0.9rem;
+}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: #eaf1ff;
+    color: #0d6efd;
+    font-weight: 600;
+}
+.card {
+    border: 0;
+    box-shadow: 0 2px 14px rgba(25, 40, 70, 0.06);
+    border-radius: 0.8rem;
+}
+.stat-card .stat-number {
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+.table th {
+    white-space: nowrap;
+    background: #f7f9fc;
+}
+.form-label {
+    font-weight: 600;
+}
+.table td {
+    vertical-align: middle;
+}
+
+
+/* Purchase Unit Panel */
+#purchaseUnitPanel {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 22px !important;
+    margin-top: 14px !important;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+/* Label */
+#purchaseUnitPanel .form-label {
+    display: block;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* Form Layout */
+.purchase-unit-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Input */
+#purchaseUnitName {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px !important;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#purchaseUnitName:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+#purchaseUnitName::placeholder {
+    color: #94a3b8;
+}
+
+#purchaseUnitName:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Add Button */
+#savePurchaseUnit {
+    height: 42px;
+    padding: 0 24px;
+    border-radius: 8px !important;
+    white-space: nowrap;
+}
+#savePurchaseUnit:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+#savePurchaseUnit:active {
+    transform: scale(0.97);
+}
+
+/* Cancel Button */
+#purchaseUnitPanel [data-close-unit-panel] {
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+#purchaseUnitPanel [data-close-unit-panel]:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+/* Error */
+#purchaseUnitError {
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 9px !important;
+}
+
+/* Spinner */
+#purchaseUnitLoading {
+    margin-left: 5px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    #purchaseUnitPanel {
+        padding: 15px !important;
+    }
+
+    .purchase-unit-form {
+        flex-wrap: wrap;
+    }
+
+    #purchaseUnitName {
+        flex: 1 1 100%;
+    }
+
+    #savePurchaseUnit,
+    #purchaseUnitPanel [data-close-unit-panel] {
+        flex: 1;
+    }
+}
+
+
+
+
+/* Selling Unit Panel */
+#sellingUnitPanel {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 22px !important;
+    margin-top: 14px !important;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+/* Label */
+#sellingUnitPanel .form-label {
+    display: block;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* Input Group */
+#sellingUnitPanel .input-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Full Width Input */
+#sellingUnitName {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#sellingUnitName::placeholder {
+    color: #94a3b8;
+}
+
+#sellingUnitName:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Save Button */
+#saveSellingUnit {
+    height: 42px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+#saveSellingUnit:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Cancel Button */
+#sellingUnitPanel [data-close-unit-panel] {
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Error */
+#sellingUnitError {
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 9px !important;
+}
+
+/* Spinner */
+#sellingUnitLoading {
+    margin-left: 5px;
+}

@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\{Sale,Purchase,Expense,Product,StockMovement};use Illuminate\Http\Request;use Illuminate\Support\Carbon;
+class ReportController extends Controller{public function index(Request $r){$from=$r->input('from',now()->startOfMonth()->toDateString());$to=$r->input('to',today()->toDateString());$sales=Sale::with('customer')->whereBetween('sale_date',[$from,$to])->latest('sale_date')->get();$purchases=Purchase::whereBetween('purchase_date',[$from,$to])->sum('total');$expenses=Expense::whereBetween('expense_date',[$from,$to])->sum('amount');$stock=Product::orderBy('name')->get();$movements=StockMovement::with('product')->whereBetween('created_at',[Carbon::parse($from)->startOfDay(),Carbon::parse($to)->endOfDay()])->latest()->take(100)->get();return view('reports.index',compact('from','to','sales','purchases','expenses','stock','movements'));}}
